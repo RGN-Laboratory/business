@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RGN Business | Business and Innovation</title>
+    <meta
+      name="description"
+      content="Business technology, entrepreneurship and organizational innovation."
+    />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="logo.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Chakra+Petch:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: #000;
+        color: #fff;
+        font:
+          17px/1.6 "Chakra Petch",
+          sans-serif;
+      }
+      h1,
+      h2,
+      h3,
+      .btn,
+      nav,
+      output {
+        font-family: Orbitron, sans-serif;
+        line-height: 1.25;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      :focus-visible {
+        outline: 3px dashed currentColor;
+        outline-offset: 3px;
+      }
+      .check {
+        height: 32px;
+        background: conic-gradient(#fff 25%, #000 0 50%, #fff 0 75%, #000 0) 0
+          0/32px 32px;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 28px;
+        padding: 16px 5vw;
+        font-weight: 600;
+        font-size: 0.85rem;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border-block: 4px solid #fff;
+      }
+      .pitch {
+        background: #fff;
+        color: #000;
+        text-align: center;
+        padding: 48px 5vw;
+      }
+      .pitch img {
+        width: min(230px, 60vw);
+        aspect-ratio: 1;
+        object-fit: contain;
+        background: #000;
+        padding: 20px;
+        border: 8px double #fff;
+        outline: 4px solid #000;
+      }
+      h1 {
+        font-size: clamp(1.8rem, 4.2vw, 3.2rem);
+        font-weight: 900;
+        margin: 28px 0 12px;
+      }
+      .sim {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 40px 5vw;
+      }
+      .city {
+        display: flex;
+        align-items: flex-end;
+        gap: 10px;
+        height: 260px;
+        border-bottom: 4px solid #fff;
+        margin: 20px 0;
+      }
+      .city i {
+        flex: 1;
+        background: repeating-linear-gradient(#fff 0 12px, #000 12px 16px);
+        transition: height 0.4s;
+      }
+      .btn {
+        padding: 14px 22px;
+        border: 3px solid currentColor;
+        background: none;
+        color: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-block;
+      }
+      .btn:hover {
+        background: #fff;
+        color: #000;
+      }
+      .pitch .btn {
+        margin-top: 22px;
+      }
+      .pitch .btn:hover {
+        background: #000;
+        color: #fff;
+      }
+      output {
+        display: block;
+        font-size: 1.3rem;
+        margin-bottom: 14px;
+      }
+      section {
+        max-width: 1100px;
+        margin: auto;
+        padding: 72px 5vw;
+      }
+      h2 {
+        font-size: clamp(1.4rem, 4vw, 2.1rem);
+        margin-bottom: 28px;
+      }
+      h3 {
+        font-size: 1rem;
+        margin-bottom: 10px;
+      }
+      .board {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        border: 6px solid #fff;
+      }
+      .tile {
+        padding: 22px;
+        min-height: 220px;
+      }
+      .tile:nth-child(1),
+      .tile:nth-child(3),
+      .tile:nth-child(6),
+      .tile:nth-child(8) {
+        background: #fff;
+        color: #000;
+      }
+      .tile b {
+        display: block;
+        font-size: 2.4rem;
+        line-height: 1;
+        margin-bottom: 12px;
+      }
+      footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 28px 5vw;
+      }
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .board {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .tile:nth-child(n) {
+          background: #000;
+          color: #fff;
+        }
+        .tile:nth-child(4n + 1),
+        .tile:nth-child(4n) {
+          background: #fff;
+          color: #000;
+        }
+      }
+      @media (max-width: 480px) {
+        .board {
+          grid-template-columns: 1fr;
+        }
+        .tile:nth-child(n) {
+          background: #000;
+          color: #fff;
+          min-height: 0;
+        }
+        .tile:nth-child(odd) {
+          background: #fff;
+          color: #000;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="check" aria-hidden="true"></div>
+    <nav aria-label="Main">
+      <a href="#board">The board</a><a href="#contact">Contact</a
+      ><a href="https://rgnlabs.in">RGN Laboratory</a>
+    </nav>
+
+    <header class="hero">
+      <div class="pitch">
+        <img src="logo.png" alt="RGN Laboratory emblem" />
+        <h1>RGN Business</h1>
+        <p>
+          Business technology, entrepreneurship and organizational innovation.
+        </p>
+        <a class="btn" href="#board">Make your move</a>
+      </div>
+      <div class="sim">
+        <h2>Build your company</h2>
+        <div class="city" id="city" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <output id="out" aria-live="polite">Quarter 1</output>
+        <button class="btn" id="next" type="button">Play next quarter</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="board">
+        <h2>The strategy board</h2>
+        <div class="board">
+          <div class="tile">
+            <b aria-hidden="true">♜</b>
+            <h3>Business intelligence</h3>
+            <p>Turn company data into clear reports and decisions.</p>
+          </div>
+          <div class="tile">
+            <b aria-hidden="true">♞</b>
+            <h3>Enterprise software</h3>
+            <p>Systems that teams across an organization rely on.</p>
+          </div>
+          <div class="tile">
+            <b aria-hidden="true">♝</b>
+            <h3>Business automation</h3>
+            <p>Hand repetitive work to reliable workflows.</p>
+          </div>
+          <div class="tile">
+            <b aria-hidden="true">♟</b>
+            <h3>Startup development</h3>
+            <p>Test an idea, build a first version and learn from users.</p>
+          </div>
+          <div class="tile">
+            <b aria-hidden="true">♛</b>
+            <h3>Product and project management</h3>
+            <p>Decide what to build and deliver it well.</p>
+          </div>
+          <div class="tile">
+            <b aria-hidden="true">⚙</b>
+            <h3>Operations and supply chain</h3>
+            <p>Technology to track stock, orders and movement.</p>
+          </div>
+          <div class="tile">
+            <b aria-hidden="true">♚</b>
+            <h3>Analytics and strategy</h3>
+            <p>Measure what matters and choose a direction.</p>
+          </div>
+          <div class="tile">
+            <b aria-hidden="true">⬈</b>
+            <h3>Digital transformation</h3>
+            <p>Move processes from paper and habit to better systems.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" style="text-align: center">
+        <h2>Have a problem worth solving?</h2>
+        <a class="btn" href="https://rgnlabs.in/#contact">Talk to us</a>
+      </section>
+    </main>
+
+    <div class="check" aria-hidden="true"></div>
+    <footer>
+      <span>© 2026 RGN Laboratory. All rights reserved.</span
+      ><a href="https://github.com/RGN-Laboratory">GitHub</a>
+    </footer>
+
+    <script>
+      const bars = [...document.querySelectorAll(".city i")],
+        out = document.getElementById("out"),
+        next = document.getElementById("next");
+      let q = 1;
+      const draw = () => {
+        bars.forEach(
+          (b, i) =>
+            (b.style.height =
+              Math.min(100, 8 + i * 3 + (q - 1) * (6 + i * 1.5)) + "%"),
+        );
+        out.textContent = "Quarter " + q;
+        next.textContent = q < 8 ? "Play next quarter" : "Start again";
+      };
+      next.onclick = () => {
+        q = q < 8 ? q + 1 : 1;
+        draw();
+      };
+      draw();
+    </script>
+  </body>
+</html>
